@@ -1,0 +1,409 @@
+/* ============================================================================
+   Winnebago multi-branding — New UX, brand-keyed (ADR-0055)
+   Converted by Terence Zeng (terence.zeng@staffbase.com) on 2026-12-22.
+
+   Selectors now target data-c13y-context-brand on <html>. The attribute is set by the
+   Custom Global JS shim (winnebago-multibranding-shim.js, registered in Customer Control)
+   from the user's Multi-Branding group:
+     industries   = Winnebago Industries (users in no Multi-Branding group — default)
+     grand-design = group 6ad8df438054486dd0e8668c
+     newmar       = group 6ad8df6839463e20b892f7c1
+     towables     = group 6ad8df900d463c0e924658d2
+     motorhomes   = group 6ad8df7b8054486dd0e86a52
+     barletta     = group 6ad8df190d463c0e92465185
+     lithionics   = group 6ad8df56e1c31a37a31b4a10
+     chris-craft  = group 6ad8df2f39463e20b892f3e4 (logos only, no other branding)
+
+   Values, rule structure and comments are unchanged from the group-based CSS
+   (Kelvin Cheng 2026-11-09 / 11-24 / 11-26, Terence Zeng 2026-11-14) — only the
+   selectors changed. Group IDs no longer appear in this stylesheet; to change which
+   group gets which brand, edit the shim, not the CSS.
+   ============================================================================ */
+
+/* --- Mobile header logos + notification bubble (pre-existing rules) ---
+   Note: the unscoped notification-bubble rule below applies to EVERY user, including Grand Design and
+   Chris-Craft, whose deck slides leave the bubble blank (= keep default). Brand-specific bubble rules
+   further down override it for the other brands. */
+[data-c13y-region="root"][data-c13y-context-brand="barletta"] [data-c13y-region="mobile-header"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
+  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/10ff098a7c77443ec2f4b08c9998d33f.png") !important;
+}
+
+[data-c13y-region="header"] [data-c13y-purpose="unread"] {
+  background: #FFFFFF;
+  color: #000000;
+}
+
+[data-c13y-region="root"][data-c13y-context-brand="chris-craft"] [data-c13y-region="mobile-header"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
+  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/3f4bc6bebe4ad84e06d90d70ea47f03c.jpg") !important;
+}
+
+[data-c13y-region="root"][data-c13y-context-brand="grand-design"] [data-c13y-region="mobile-header"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
+  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/3d41995d663c3927f6bd23fbe092d470.png") !important;
+}
+
+[data-c13y-region="root"][data-c13y-context-brand="lithionics"] [data-c13y-region="mobile-header"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
+  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/c5d96179b880cb788622da126d2d5889.png") !important;
+}
+
+[data-c13y-region="root"][data-c13y-context-brand="newmar"] [data-c13y-region="mobile-header"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
+  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/1232ca405d38de0aaa68f5baef47113e.png") !important;
+}
+
+[data-c13y-region="root"][data-c13y-context-brand="motorhomes"] [data-c13y-region="mobile-header"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
+  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/54af6810df0d2f44bdb43ba065742783.png") !important;
+}
+
+[data-c13y-region="root"][data-c13y-context-brand="towables"] [data-c13y-region="mobile-header"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
+  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/80aaaf82a266058b11d5b6218145665a.png") !important;
+}
+
+/* ============================================================================
+   START: Winnebago multibranding ("Winnebago Multibranding Selection" deck)
+   Added by Kelvin Cheng (kelvin.cheng@staffbase.com) on 2026-11-09
+   Deck values are marked "deck". Values not in the deck (top row background,
+   text on accent, badge/bubble text, hover/pressed shades, menu border) are
+   marked "recommended" - also added by Kelvin Cheng on 2026-11-09.
+   Chris-Craft: no changes (keep current). Fonts not included (files pending).
+
+   Badges (Important / To Acknowledge) | updated by Kelvin Cheng on 2026-11-26:
+   On Content Designer pages the badges render inside a Shadow Root, so a
+   [data-c13y-component="pill"] selector cannot reach them. Their colours come
+   from status tokens defined on :host, which are overridden by setting the
+   tokens on the page's content container (the shadow host):
+     Important      -> --sb-background-color-critical-medium / --sb-text-color-critical-strong / --sb-icon-color-critical
+     To Acknowledge -> --sb-background-color-warning-medium  / --sb-text-color-warning-strong  / --sb-icon-color-warning
+   Note: these are shared status tokens, so any other critical/warning-medium
+   element inside page content takes the same colours.
+   The direct pill rules are kept as a fallback for badges outside a Shadow Root,
+   with the corrected purposes "important" and "to-acknowledge"
+   (previously "highlighted" / "acknowledge", which never matched).
+
+   Group ID fix | Kelvin Cheng on 2026-11-26 (historical): the Winnebago Industries selectors once
+   excluded 6b0854dc18011016198cfc87 ("Multi - Winnebago Industries") instead of Barletta. Superseded
+   2026-12-22: Industries is now the shim's default brand, no :not() chain needed.
+   ============================================================================ */
+
+/* --- Winnebago Industries (default — users in no Multi-Branding group) | added by Kelvin Cheng --- */
+[data-c13y-region="root"][data-c13y-context-brand="industries"] {
+  --sb-text-nav-appintranet: #FFFFFF; /* deck: Header text & icons */
+  --sb-text-menu-appintranet: #FFFFFF; /* deck: Menu text */
+  --sb-background-menu-appintranet: #333F48; /* deck: Menu background */
+  --sb-background-menu-appintranet-accent: #D7D2CB; /* deck: Menu accent (selected) */
+  --sb-background-menu-appintranet-hover: #D7D2CB; /* deck: Menu accent (hover) */
+  --sb-background-nav-appintranet: #333F48; /* recommended: header top row background = menu background */
+  --sb-background-nav-appintranet-hover: #525C63; /* recommended: top row hover shade */
+  --sb-background-nav-appintranet-pressed: #6C757B; /* recommended: top row pressed shade */
+  --sb-text-menu-appintranet-accent: #333F48; /* recommended: text on selected item */
+  --sb-background-menu-appintranet-accent-hover: #B7B2AD; /* recommended: hover shade of selected item */
+  --sb-background-menu-appintranet-accent-pressed: #9B9792; /* recommended: pressed shade of selected item */
+  --sb-background-menu-appintranet-pressed: #9B9792; /* recommended: pressed / open-submenu shade */
+  --sb-border-menu-appintranet: #333F48; /* recommended: menu row bottom border = menu background */
+}
+[data-c13y-region="root"][data-c13y-context-brand="industries"] [data-c13y-region="header-menu-row"] [data-c13y-component="item"] > [data-c13y-component="link"]:hover,
+[data-c13y-region="root"][data-c13y-context-brand="industries"] [data-c13y-region="header-menu-row"] [data-c13y-component="item"] > [data-c13y-purpose="open-submenu"]:hover,
+[data-c13y-region="root"][data-c13y-context-brand="industries"] [data-c13y-region="header-menu-row"] [data-c13y-component="item"] > [data-c13y-purpose="open-submenu"][aria-expanded="true"] { color: #333F48; } /* recommended: text on hovered / open menu items */
+[data-c13y-region="root"][data-c13y-context-brand="industries"] [data-c13y-component="container"][data-c13y-purpose="content"] {
+  --sb-background-color-critical-medium: #D0C883; /* deck: Important badge */
+  --sb-text-color-critical-strong: #000000; /* recommended: Important badge text */
+  --sb-icon-color-critical: #000000; /* recommended: Important badge icon */
+  --sb-background-color-warning-medium: #333F48; /* deck: To Acknowledge badge */
+  --sb-text-color-warning-strong: #FFFFFF; /* recommended: To Acknowledge badge text */
+  --sb-icon-color-warning: #FFFFFF; /* recommended: To Acknowledge badge icon */
+}
+[data-c13y-region="root"][data-c13y-context-brand="industries"] [data-c13y-component="pill"][data-c13y-purpose="important"] { background-color: #D0C883 !important; color: #000000 !important; } /* fallback: Important badge outside a Shadow Root */
+[data-c13y-region="root"][data-c13y-context-brand="industries"] [data-c13y-component="pill"][data-c13y-purpose="to-acknowledge"] { background-color: #333F48 !important; color: #FFFFFF !important; } /* fallback: To Acknowledge badge outside a Shadow Root */
+[data-c13y-region="root"][data-c13y-context-brand="industries"] [data-c13y-region="header"] [data-c13y-purpose="unread"] { background: #D0C883; color: #000000; } /* deck: Notification bubble; recommended: text colour */
+[data-c13y-region="root"][data-c13y-context-brand="industries"] [data-c13y-region="quicklinks"] [data-c13y-component="link"][aria-current="page"] { background-color: #333F48; color: #FFFFFF; } /* deck: Bottom quick link nav (selected item) */
+
+/* --- Grand Design | added by Kelvin Cheng --- */
+[data-c13y-region="root"][data-c13y-context-brand="grand-design"] {
+  --sb-text-nav-appintranet: #FFFFFF; /* deck: Header text & icons */
+  --sb-text-menu-appintranet: #FFFFFF; /* deck: Menu text */
+  --sb-background-menu-appintranet: #000F13; /* deck: Menu background */
+  --sb-background-menu-appintranet-accent: #9F1010; /* deck: Menu accent (selected) */
+  --sb-background-menu-appintranet-hover: #9F1010; /* deck: Menu accent (hover) */
+  --sb-background-nav-appintranet: #000F13; /* recommended: header top row background = menu background */
+  --sb-background-nav-appintranet-hover: #263336; /* recommended: top row hover shade */
+  --sb-background-nav-appintranet-pressed: #475255; /* recommended: top row pressed shade */
+  --sb-text-menu-appintranet-accent: #FFFFFF; /* recommended: text on selected item */
+  --sb-background-menu-appintranet-accent-hover: #870E0E; /* recommended: hover shade of selected item */
+  --sb-background-menu-appintranet-accent-pressed: #720C0C; /* recommended: pressed shade of selected item */
+  --sb-background-menu-appintranet-pressed: #720C0C; /* recommended: pressed / open-submenu shade */
+  --sb-border-menu-appintranet: #000F13; /* recommended: menu row bottom border = menu background */
+}
+[data-c13y-region="root"][data-c13y-context-brand="grand-design"] [data-c13y-component="container"][data-c13y-purpose="content"] {
+  --sb-background-color-critical-medium: #9F1010; /* deck: Important badge */
+  --sb-text-color-critical-strong: #FFFFFF; /* recommended: Important badge text */
+  --sb-icon-color-critical: #FFFFFF; /* recommended: Important badge icon */
+  --sb-background-color-warning-medium: #8FB2AE; /* deck: To Acknowledge badge */
+  --sb-text-color-warning-strong: #000000; /* recommended: To Acknowledge badge text */
+  --sb-icon-color-warning: #000000; /* recommended: To Acknowledge badge icon */
+}
+[data-c13y-region="root"][data-c13y-context-brand="grand-design"] [data-c13y-component="pill"][data-c13y-purpose="important"] { background-color: #9F1010 !important; color: #FFFFFF !important; } /* fallback: Important badge outside a Shadow Root */
+[data-c13y-region="root"][data-c13y-context-brand="grand-design"] [data-c13y-component="pill"][data-c13y-purpose="to-acknowledge"] { background-color: #8FB2AE !important; color: #000000 !important; } /* fallback: To Acknowledge badge outside a Shadow Root */
+[data-c13y-region="root"][data-c13y-context-brand="grand-design"] [data-c13y-region="quicklinks"] [data-c13y-component="link"][aria-current="page"] { background-color: #9F1010; color: #FFFFFF; } /* deck: Bottom quick link nav (selected item) */
+
+/* --- Newmar | added by Kelvin Cheng --- */
+[data-c13y-region="root"][data-c13y-context-brand="newmar"] {
+  --sb-text-nav-appintranet: #F3F3F3; /* deck: Header text & icons */
+  --sb-text-menu-appintranet: #F3F3F3; /* deck: Menu text */
+  --sb-background-menu-appintranet: #0C1617; /* deck: Menu background */
+  --sb-background-menu-appintranet-accent: #F3F3F3; /* deck: Menu accent (selected) */
+  --sb-background-menu-appintranet-hover: #F3F3F3; /* deck: Menu accent (hover) */
+  --sb-background-nav-appintranet: #0C1617; /* recommended: header top row background = menu background */
+  --sb-background-nav-appintranet-hover: #30393A; /* recommended: top row hover shade */
+  --sb-background-nav-appintranet-pressed: #505758; /* recommended: top row pressed shade */
+  --sb-text-menu-appintranet-accent: #0C1617; /* recommended: text on selected item */
+  --sb-background-menu-appintranet-accent-hover: #CFCFCF; /* recommended: hover shade of selected item */
+  --sb-background-menu-appintranet-accent-pressed: #AFAFAF; /* recommended: pressed shade of selected item */
+  --sb-background-menu-appintranet-pressed: #AFAFAF; /* recommended: pressed / open-submenu shade */
+  --sb-border-menu-appintranet: #0C1617; /* recommended: menu row bottom border = menu background */
+}
+[data-c13y-region="root"][data-c13y-context-brand="newmar"] [data-c13y-region="header-menu-row"] [data-c13y-component="item"] > [data-c13y-component="link"]:hover,
+[data-c13y-region="root"][data-c13y-context-brand="newmar"] [data-c13y-region="header-menu-row"] [data-c13y-component="item"] > [data-c13y-purpose="open-submenu"]:hover,
+[data-c13y-region="root"][data-c13y-context-brand="newmar"] [data-c13y-region="header-menu-row"] [data-c13y-component="item"] > [data-c13y-purpose="open-submenu"][aria-expanded="true"] { color: #0C1617; } /* recommended: text on hovered / open menu items */
+[data-c13y-region="root"][data-c13y-context-brand="newmar"] [data-c13y-component="container"][data-c13y-purpose="content"] {
+  --sb-background-color-critical-medium: #BC2027; /* deck: Important badge */
+  --sb-text-color-critical-strong: #FFFFFF; /* recommended: Important badge text */
+  --sb-icon-color-critical: #FFFFFF; /* recommended: Important badge icon */
+  --sb-background-color-warning-medium: #0C1617; /* deck: To Acknowledge badge */
+  --sb-text-color-warning-strong: #FFFFFF; /* recommended: To Acknowledge badge text */
+  --sb-icon-color-warning: #FFFFFF; /* recommended: To Acknowledge badge icon */
+}
+[data-c13y-region="root"][data-c13y-context-brand="newmar"] [data-c13y-component="pill"][data-c13y-purpose="important"] { background-color: #BC2027 !important; color: #FFFFFF !important; } /* fallback: Important badge outside a Shadow Root */
+[data-c13y-region="root"][data-c13y-context-brand="newmar"] [data-c13y-component="pill"][data-c13y-purpose="to-acknowledge"] { background-color: #0C1617 !important; color: #FFFFFF !important; } /* fallback: To Acknowledge badge outside a Shadow Root */
+[data-c13y-region="root"][data-c13y-context-brand="newmar"] [data-c13y-region="header"] [data-c13y-purpose="unread"] { background: #F3F3F3; color: #000000; } /* deck: Notification bubble; recommended: text colour */
+[data-c13y-region="root"][data-c13y-context-brand="newmar"] [data-c13y-region="quicklinks"] [data-c13y-component="link"][aria-current="page"] { background-color: #BC2027; color: #F3F3F3; } /* deck: Bottom quick link nav (selected item) */
+
+/* --- Winnebago Towables | added by Kelvin Cheng --- */
+[data-c13y-region="root"][data-c13y-context-brand="towables"] {
+  --sb-text-nav-appintranet: #FFFFFF; /* deck: Header text & icons */
+  --sb-text-menu-appintranet: #FFFFFF; /* deck: Menu text */
+  --sb-background-menu-appintranet: #C8102E; /* deck: Menu background */
+  --sb-background-menu-appintranet-accent: #FFFFFF; /* deck: Menu accent (selected) */
+  --sb-background-menu-appintranet-hover: #FFFFFF; /* deck: Menu accent (hover) */
+  --sb-background-nav-appintranet: #C8102E; /* recommended: header top row background = menu background */
+  --sb-background-nav-appintranet-hover: #AA0E27; /* recommended: top row hover shade */
+  --sb-background-nav-appintranet-pressed: #900C21; /* recommended: top row pressed shade */
+  --sb-text-menu-appintranet-accent: #C8102E; /* recommended: text on selected item */
+  --sb-background-menu-appintranet-accent-hover: #D9D9D9; /* recommended: hover shade of selected item */
+  --sb-background-menu-appintranet-accent-pressed: #B8B8B8; /* recommended: pressed shade of selected item */
+  --sb-background-menu-appintranet-pressed: #B8B8B8; /* recommended: pressed / open-submenu shade */
+  --sb-border-menu-appintranet: #C8102E; /* recommended: menu row bottom border = menu background */
+}
+[data-c13y-region="root"][data-c13y-context-brand="towables"] [data-c13y-region="header-menu-row"] [data-c13y-component="item"] > [data-c13y-component="link"]:hover,
+[data-c13y-region="root"][data-c13y-context-brand="towables"] [data-c13y-region="header-menu-row"] [data-c13y-component="item"] > [data-c13y-purpose="open-submenu"]:hover,
+[data-c13y-region="root"][data-c13y-context-brand="towables"] [data-c13y-region="header-menu-row"] [data-c13y-component="item"] > [data-c13y-purpose="open-submenu"][aria-expanded="true"] { color: #C8102E; } /* recommended: text on hovered / open menu items */
+[data-c13y-region="root"][data-c13y-context-brand="towables"] [data-c13y-component="container"][data-c13y-purpose="content"] {
+  --sb-background-color-critical-medium: #C8102E; /* deck: Important badge */
+  --sb-text-color-critical-strong: #FFFFFF; /* recommended: Important badge text */
+  --sb-icon-color-critical: #FFFFFF; /* recommended: Important badge icon */
+  --sb-background-color-warning-medium: #1D1B1C; /* deck: To Acknowledge badge */
+  --sb-text-color-warning-strong: #FFFFFF; /* recommended: To Acknowledge badge text */
+  --sb-icon-color-warning: #FFFFFF; /* recommended: To Acknowledge badge icon */
+}
+[data-c13y-region="root"][data-c13y-context-brand="towables"] [data-c13y-component="pill"][data-c13y-purpose="important"] { background-color: #C8102E !important; color: #FFFFFF !important; } /* fallback: Important badge outside a Shadow Root */
+[data-c13y-region="root"][data-c13y-context-brand="towables"] [data-c13y-component="pill"][data-c13y-purpose="to-acknowledge"] { background-color: #1D1B1C !important; color: #FFFFFF !important; } /* fallback: To Acknowledge badge outside a Shadow Root */
+[data-c13y-region="root"][data-c13y-context-brand="towables"] [data-c13y-region="header"] [data-c13y-purpose="unread"] { background: #FFFFFF; color: #000000; } /* deck: Notification bubble; recommended: text colour */
+[data-c13y-region="root"][data-c13y-context-brand="towables"] [data-c13y-region="quicklinks"] [data-c13y-component="link"][aria-current="page"] { background-color: #C8102E; color: #FFFFFF; } /* deck: Bottom quick link nav (selected item) */
+
+/* --- Winnebago Motorhome | added by Kelvin Cheng --- */
+[data-c13y-region="root"][data-c13y-context-brand="motorhomes"] {
+  --sb-text-nav-appintranet: #FFFFFF; /* deck: Header text & icons */
+  --sb-text-menu-appintranet: #FFFFFF; /* deck: Menu text */
+  --sb-background-menu-appintranet: #C8102E; /* deck: Menu background */
+  --sb-background-menu-appintranet-accent: #FFFFFF; /* deck: Menu accent (selected) */
+  --sb-background-menu-appintranet-hover: #FFFFFF; /* deck: Menu accent (hover) */
+  --sb-background-nav-appintranet: #C8102E; /* recommended: header top row background = menu background */
+  --sb-background-nav-appintranet-hover: #AA0E27; /* recommended: top row hover shade */
+  --sb-background-nav-appintranet-pressed: #900C21; /* recommended: top row pressed shade */
+  --sb-text-menu-appintranet-accent: #C8102E; /* recommended: text on selected item */
+  --sb-background-menu-appintranet-accent-hover: #D9D9D9; /* recommended: hover shade of selected item */
+  --sb-background-menu-appintranet-accent-pressed: #B8B8B8; /* recommended: pressed shade of selected item */
+  --sb-background-menu-appintranet-pressed: #B8B8B8; /* recommended: pressed / open-submenu shade */
+  --sb-border-menu-appintranet: #C8102E; /* recommended: menu row bottom border = menu background */
+}
+[data-c13y-region="root"][data-c13y-context-brand="motorhomes"] [data-c13y-region="header-menu-row"] [data-c13y-component="item"] > [data-c13y-component="link"]:hover,
+[data-c13y-region="root"][data-c13y-context-brand="motorhomes"] [data-c13y-region="header-menu-row"] [data-c13y-component="item"] > [data-c13y-purpose="open-submenu"]:hover,
+[data-c13y-region="root"][data-c13y-context-brand="motorhomes"] [data-c13y-region="header-menu-row"] [data-c13y-component="item"] > [data-c13y-purpose="open-submenu"][aria-expanded="true"] { color: #C8102E; } /* recommended: text on hovered / open menu items */
+[data-c13y-region="root"][data-c13y-context-brand="motorhomes"] [data-c13y-component="container"][data-c13y-purpose="content"] {
+  --sb-background-color-critical-medium: #C8102E; /* deck: Important badge */
+  --sb-text-color-critical-strong: #FFFFFF; /* recommended: Important badge text */
+  --sb-icon-color-critical: #FFFFFF; /* recommended: Important badge icon */
+  --sb-background-color-warning-medium: #1D1B1C; /* deck: To Acknowledge badge */
+  --sb-text-color-warning-strong: #FFFFFF; /* recommended: To Acknowledge badge text */
+  --sb-icon-color-warning: #FFFFFF; /* recommended: To Acknowledge badge icon */
+}
+[data-c13y-region="root"][data-c13y-context-brand="motorhomes"] [data-c13y-component="pill"][data-c13y-purpose="important"] { background-color: #C8102E !important; color: #FFFFFF !important; } /* fallback: Important badge outside a Shadow Root */
+[data-c13y-region="root"][data-c13y-context-brand="motorhomes"] [data-c13y-component="pill"][data-c13y-purpose="to-acknowledge"] { background-color: #1D1B1C !important; color: #FFFFFF !important; } /* fallback: To Acknowledge badge outside a Shadow Root */
+[data-c13y-region="root"][data-c13y-context-brand="motorhomes"] [data-c13y-region="header"] [data-c13y-purpose="unread"] { background: #FFFFFF; color: #000000; } /* deck: Notification bubble; recommended: text colour */
+[data-c13y-region="root"][data-c13y-context-brand="motorhomes"] [data-c13y-region="quicklinks"] [data-c13y-component="link"][aria-current="page"] { background-color: #C8102E; color: #FFFFFF; } /* deck: Bottom quick link nav (selected item) */
+
+/* --- Barletta Boats | added by Kelvin Cheng --- */
+[data-c13y-region="root"][data-c13y-context-brand="barletta"] {
+  --sb-text-nav-appintranet: #FFFFFF; /* deck: Header text & icons */
+  --sb-text-menu-appintranet: #FFFFFF; /* deck: Menu text */
+  --sb-background-menu-appintranet: #00787A; /* deck: Menu background */
+  --sb-background-menu-appintranet-accent: #00787A; /* deck: Menu accent (selected) */
+  --sb-background-menu-appintranet-hover: #00787A; /* deck: Menu accent (hover) */
+  --sb-background-nav-appintranet: #00787A; /* recommended: header top row background = menu background */
+  --sb-background-nav-appintranet-hover: #006668; /* recommended: top row hover shade */
+  --sb-background-nav-appintranet-pressed: #005658; /* recommended: top row pressed shade */
+  --sb-text-menu-appintranet-accent: #FFFFFF; /* recommended: text on selected item */
+  --sb-background-menu-appintranet-accent-hover: #006668; /* recommended: hover shade of selected item */
+  --sb-background-menu-appintranet-accent-pressed: #005658; /* recommended: pressed shade of selected item */
+  --sb-background-menu-appintranet-pressed: #005658; /* recommended: pressed / open-submenu shade */
+  --sb-border-menu-appintranet: #00787A; /* recommended: menu row bottom border = menu background */
+}
+[data-c13y-region="root"][data-c13y-context-brand="barletta"] [data-c13y-component="container"][data-c13y-purpose="content"] {
+  --sb-background-color-critical-medium: #EDA514; /* deck: Important badge */
+  --sb-text-color-critical-strong: #000000; /* recommended: Important badge text */
+  --sb-icon-color-critical: #000000; /* recommended: Important badge icon */
+  --sb-background-color-warning-medium: #00787A; /* deck: To Acknowledge badge */
+  --sb-text-color-warning-strong: #FFFFFF; /* recommended: To Acknowledge badge text */
+  --sb-icon-color-warning: #FFFFFF; /* recommended: To Acknowledge badge icon */
+}
+[data-c13y-region="root"][data-c13y-context-brand="barletta"] [data-c13y-component="pill"][data-c13y-purpose="important"] { background-color: #EDA514 !important; color: #000000 !important; } /* fallback: Important badge outside a Shadow Root */
+[data-c13y-region="root"][data-c13y-context-brand="barletta"] [data-c13y-component="pill"][data-c13y-purpose="to-acknowledge"] { background-color: #00787A !important; color: #FFFFFF !important; } /* fallback: To Acknowledge badge outside a Shadow Root */
+[data-c13y-region="root"][data-c13y-context-brand="barletta"] [data-c13y-region="header"] [data-c13y-purpose="unread"] { background: #EDA514; color: #000000; } /* deck: Notification bubble; recommended: text colour */
+[data-c13y-region="root"][data-c13y-context-brand="barletta"] [data-c13y-region="quicklinks"] [data-c13y-component="link"][aria-current="page"] { background-color: #213B3F; color: #FFFFFF; } /* deck: Bottom quick link nav (selected item) */
+
+/* --- Lithionics | added by Kelvin Cheng --- */
+[data-c13y-region="root"][data-c13y-context-brand="lithionics"] {
+  --sb-text-nav-appintranet: #292929; /* deck: Header text */
+  --sb-text-menu-appintranet: #292929; /* deck: Menu text */
+  --sb-background-menu-appintranet: #FFFFFF; /* deck: Menu background */
+  --sb-background-menu-appintranet-accent: #E30000; /* deck: Menu accent (selected) */
+  --sb-background-menu-appintranet-hover: #E30000; /* deck: Menu accent (hover) */
+  --sb-background-nav-appintranet: #FFFFFF; /* recommended: header top row background = menu background */
+  --sb-background-nav-appintranet-hover: #D9D9D9; /* recommended: top row hover shade */
+  --sb-background-nav-appintranet-pressed: #B8B8B8; /* recommended: top row pressed shade */
+  --sb-text-menu-appintranet-accent: #FFFFFF; /* recommended: text on selected item */
+  --sb-background-menu-appintranet-accent-hover: #C10000; /* recommended: hover shade of selected item */
+  --sb-background-menu-appintranet-accent-pressed: #A30000; /* recommended: pressed shade of selected item */
+  --sb-background-menu-appintranet-pressed: #A30000; /* recommended: pressed / open-submenu shade */
+  --sb-border-menu-appintranet: #FFFFFF; /* recommended: menu row bottom border = menu background */
+}
+[data-c13y-region="root"][data-c13y-context-brand="lithionics"] [data-c13y-region="header-navigation-row"] [data-c13y-component="button"] > [data-c13y-component="icon"],
+[data-c13y-region="root"][data-c13y-context-brand="lithionics"] [data-c13y-region="search-dialog"] [data-c13y-component="icon"] { color: #E30000; } /* deck: Header icons */
+[data-c13y-region="root"][data-c13y-context-brand="lithionics"] [data-c13y-region="header-menu-row"] [data-c13y-component="item"] > [data-c13y-component="link"]:hover,
+[data-c13y-region="root"][data-c13y-context-brand="lithionics"] [data-c13y-region="header-menu-row"] [data-c13y-component="item"] > [data-c13y-purpose="open-submenu"]:hover,
+[data-c13y-region="root"][data-c13y-context-brand="lithionics"] [data-c13y-region="header-menu-row"] [data-c13y-component="item"] > [data-c13y-purpose="open-submenu"][aria-expanded="true"] { color: #FFFFFF; } /* recommended: text on hovered / open menu items */
+[data-c13y-region="root"][data-c13y-context-brand="lithionics"] [data-c13y-region="header"] [data-c13y-purpose="unread"] { background: #E30000; color: #FFFFFF; } /* deck: Notification bubble; recommended: text colour */
+[data-c13y-region="root"][data-c13y-context-brand="lithionics"] [data-c13y-region="quicklinks"] [data-c13y-component="link"][aria-current="page"] { background-color: #E30000; color: #FFFFFF; } /* deck: Bottom quick link nav (selected item) - deck says E3000, read as E30000 */
+
+/* --- Primary buttons (e.g. "New post", "Older articles") | added by Kelvin Cheng on 2026-11-09 ---
+   recommended: not in deck. Uses each brand's bottom quick link nav colours from the deck;
+   hover/pressed are derived shades. Chris-Craft: no change. */
+/* Winnebago Industries | added by Kelvin Cheng */
+[data-c13y-region="root"][data-c13y-context-brand="industries"] {
+  --sb-button-background-solid-primary-custom: #333F48; /* recommended: button background */
+  --sb-button-text-color-solid-primary-custom: #FFFFFF; /* recommended: button text */
+  --sb-button-background-solid-primary-custom-hover: #525C63; /* recommended: hover shade */
+  --sb-button-background-solid-primary-custom-pressed: #6C757B; /* recommended: pressed shade */
+}
+/* Grand Design | added by Kelvin Cheng */
+[data-c13y-region="root"][data-c13y-context-brand="grand-design"] {
+  --sb-button-background-solid-primary-custom: #9F1010; /* recommended: button background */
+  --sb-button-text-color-solid-primary-custom: #FFFFFF; /* recommended: button text */
+  --sb-button-background-solid-primary-custom-hover: #870E0E; /* recommended: hover shade */
+  --sb-button-background-solid-primary-custom-pressed: #720C0C; /* recommended: pressed shade */
+}
+/* Newmar | added by Kelvin Cheng */
+[data-c13y-region="root"][data-c13y-context-brand="newmar"] {
+  --sb-button-background-solid-primary-custom: #BC2027; /* recommended: button background */
+  --sb-button-text-color-solid-primary-custom: #F3F3F3; /* recommended: button text */
+  --sb-button-background-solid-primary-custom-hover: #A01B21; /* recommended: hover shade */
+  --sb-button-background-solid-primary-custom-pressed: #87171C; /* recommended: pressed shade */
+}
+/* Winnebago Towables | added by Kelvin Cheng */
+[data-c13y-region="root"][data-c13y-context-brand="towables"] {
+  --sb-button-background-solid-primary-custom: #C8102E; /* recommended: button background */
+  --sb-button-text-color-solid-primary-custom: #FFFFFF; /* recommended: button text */
+  --sb-button-background-solid-primary-custom-hover: #AA0E27; /* recommended: hover shade */
+  --sb-button-background-solid-primary-custom-pressed: #900C21; /* recommended: pressed shade */
+}
+/* Winnebago Motorhome | added by Kelvin Cheng */
+[data-c13y-region="root"][data-c13y-context-brand="motorhomes"] {
+  --sb-button-background-solid-primary-custom: #C8102E; /* recommended: button background */
+  --sb-button-text-color-solid-primary-custom: #FFFFFF; /* recommended: button text */
+  --sb-button-background-solid-primary-custom-hover: #AA0E27; /* recommended: hover shade */
+  --sb-button-background-solid-primary-custom-pressed: #900C21; /* recommended: pressed shade */
+}
+/* Barletta Boats | added by Kelvin Cheng */
+[data-c13y-region="root"][data-c13y-context-brand="barletta"] {
+  --sb-button-background-solid-primary-custom: #213B3F; /* recommended: button background */
+  --sb-button-text-color-solid-primary-custom: #FFFFFF; /* recommended: button text */
+  --sb-button-background-solid-primary-custom-hover: #42585C; /* recommended: hover shade */
+  --sb-button-background-solid-primary-custom-pressed: #5F7275; /* recommended: pressed shade */
+}
+/* Lithionics | added by Kelvin Cheng */
+[data-c13y-region="root"][data-c13y-context-brand="lithionics"] {
+  --sb-button-background-solid-primary-custom: #E30000; /* recommended: button background */
+  --sb-button-text-color-solid-primary-custom: #FFFFFF; /* recommended: button text */
+  --sb-button-background-solid-primary-custom-hover: #C10000; /* recommended: hover shade */
+  --sb-button-background-solid-primary-custom-pressed: #A30000; /* recommended: pressed shade */
+}
+
+/* --- Desktop header logos | added by Kelvin Cheng on 2026-11-24 ---
+   Mirrors the existing mobile-header logo rules for the desktop top row
+   (header-navigation-row). Same logo files as the mobile rules.
+   Winnebago Industries uses the default logo uploaded in Studio > Navigation. */
+/* Barletta Boats | added by Kelvin Cheng */
+[data-c13y-region="root"][data-c13y-context-brand="barletta"] [data-c13y-region="header-navigation-row"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
+  content: url("/api/media/secure/external/v2/image/upload/5ecf04209d03bdc29da374ab3acf040f.png") !important;
+}
+/* Chris-Craft | added by Kelvin Cheng */
+[data-c13y-region="root"][data-c13y-context-brand="chris-craft"] [data-c13y-region="header-navigation-row"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
+  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/3f4bc6bebe4ad84e06d90d70ea47f03c.jpg") !important;
+}
+/* Grand Design | added by Kelvin Cheng */
+[data-c13y-region="root"][data-c13y-context-brand="grand-design"] [data-c13y-region="header-navigation-row"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
+  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/3d41995d663c3927f6bd23fbe092d470.png") !important;
+}
+/* Lithionics | added by Kelvin Cheng */
+[data-c13y-region="root"][data-c13y-context-brand="lithionics"] [data-c13y-region="header-navigation-row"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
+  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/c5d96179b880cb788622da126d2d5889.png") !important;
+}
+/* Newmar | added by Kelvin Cheng */
+[data-c13y-region="root"][data-c13y-context-brand="newmar"] [data-c13y-region="header-navigation-row"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
+  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/1232ca405d38de0aaa68f5baef47113e.png") !important;
+}
+/* Winnebago Motorhome | added by Kelvin Cheng */
+[data-c13y-region="root"][data-c13y-context-brand="motorhomes"] [data-c13y-region="header-navigation-row"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
+  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/54af6810df0d2f44bdb43ba065742783.png") !important;
+}
+/* Winnebago Towables | added by Kelvin Cheng */
+[data-c13y-region="root"][data-c13y-context-brand="towables"] [data-c13y-region="header-navigation-row"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
+  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/80aaaf82a266058b11d5b6218145665a.png") !important;
+}
+
+/* --- Fonts | added by Terence Zeng on 2026-11-14 ---
+   Added:
+   Montserrat for Winnebago Industries + Barletta Boats (body + header)
+   Fonts uploaded in Studio > Settings > Branding > Fonts (family "Montserrat").
+   New UX default font is Inter. Content Designer pages ([data-c13y-region="page"]) read --designer-ui-font
+   and redefine it on that element, so the variable is set there per brand as well as on root.
+
+   Remaining:
+   Grand Design (Aktiv Grotesk), Towables + Motorhome (United Sans), Lithionics (Gotham)
+
+   Newmar: default. Chris-Craft: no change. */
+/* Winnebago Industries | added by Terence Zeng */
+[data-c13y-region="root"][data-c13y-context-brand="industries"] {
+  --designer-ui-font: 'Montserrat', Inter, sans-serif; /* deck: Content Designer body + header font */
+  font-family: 'Montserrat', Inter, sans-serif; /* deck: Body + Header font (system UX) */
+}
+[data-c13y-region="root"][data-c13y-context-brand="industries"] [data-c13y-region="page"] {
+  --designer-ui-font: 'Montserrat', Inter, sans-serif; /* Content Designer page container redefines this variable */
+  font-family: 'Montserrat', Inter, sans-serif;
+}
+/* Barletta Boats | added by Terence Zeng */
+[data-c13y-region="root"][data-c13y-context-brand="barletta"] {
+  --designer-ui-font: 'Montserrat', Inter, sans-serif; /* deck: Content Designer body + header font */
+  font-family: 'Montserrat', Inter, sans-serif; /* deck: Body + Header font (system UX) */
+}
+[data-c13y-region="root"][data-c13y-context-brand="barletta"] [data-c13y-region="page"] {
+  --designer-ui-font: 'Montserrat', Inter, sans-serif; /* Content Designer page container redefines this variable */
+  font-family: 'Montserrat', Inter, sans-serif;
+}
