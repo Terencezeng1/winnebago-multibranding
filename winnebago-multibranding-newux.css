@@ -18,6 +18,10 @@
    (Kelvin Cheng 2026-11-09 / 11-24 / 11-26, Terence Zeng 2026-11-14) — only the
    selectors changed. Group IDs no longer appear in this stylesheet; to change which
    group gets which brand, edit the shim, not the CSS.
+
+   2026-12-22 fix (Terence Zeng): all logo URLs made relative (/api/media/...). Absolute
+   https://winnebago.staffbase.com/... URLs 401 on the custom domain wgocompass.winnebagoind.com
+   (secure media, no cross-domain session) — relative paths resolve on either domain.
    ============================================================================ */
 
 /* --- Mobile header logos + notification bubble (pre-existing rules) ---
@@ -25,7 +29,7 @@
    Chris-Craft, whose deck slides leave the bubble blank (= keep default). Brand-specific bubble rules
    further down override it for the other brands. */
 [data-c13y-region="root"][data-c13y-context-brand="barletta"] [data-c13y-region="mobile-header"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
-  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/10ff098a7c77443ec2f4b08c9998d33f.png") !important;
+  content: url("/api/media/secure/external/v2/image/upload/10ff098a7c77443ec2f4b08c9998d33f.png") !important;
 }
 
 [data-c13y-region="header"] [data-c13y-purpose="unread"] {
@@ -34,27 +38,27 @@
 }
 
 [data-c13y-region="root"][data-c13y-context-brand="chris-craft"] [data-c13y-region="mobile-header"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
-  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/3f4bc6bebe4ad84e06d90d70ea47f03c.jpg") !important;
+  content: url("/api/media/secure/external/v2/image/upload/3f4bc6bebe4ad84e06d90d70ea47f03c.jpg") !important;
 }
 
 [data-c13y-region="root"][data-c13y-context-brand="grand-design"] [data-c13y-region="mobile-header"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
-  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/3d41995d663c3927f6bd23fbe092d470.png") !important;
+  content: url("/api/media/secure/external/v2/image/upload/3d41995d663c3927f6bd23fbe092d470.png") !important;
 }
 
 [data-c13y-region="root"][data-c13y-context-brand="lithionics"] [data-c13y-region="mobile-header"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
-  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/c5d96179b880cb788622da126d2d5889.png") !important;
+  content: url("/api/media/secure/external/v2/image/upload/c5d96179b880cb788622da126d2d5889.png") !important;
 }
 
 [data-c13y-region="root"][data-c13y-context-brand="newmar"] [data-c13y-region="mobile-header"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
-  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/1232ca405d38de0aaa68f5baef47113e.png") !important;
+  content: url("/api/media/secure/external/v2/image/upload/1232ca405d38de0aaa68f5baef47113e.png") !important;
 }
 
 [data-c13y-region="root"][data-c13y-context-brand="motorhomes"] [data-c13y-region="mobile-header"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
-  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/54af6810df0d2f44bdb43ba065742783.png") !important;
+  content: url("/api/media/secure/external/v2/image/upload/54af6810df0d2f44bdb43ba065742783.png") !important;
 }
 
 [data-c13y-region="root"][data-c13y-context-brand="towables"] [data-c13y-region="mobile-header"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
-  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/80aaaf82a266058b11d5b6218145665a.png") !important;
+  content: url("/api/media/secure/external/v2/image/upload/80aaaf82a266058b11d5b6218145665a.png") !important;
 }
 
 /* ============================================================================
@@ -355,27 +359,27 @@
 }
 /* Chris-Craft | added by Kelvin Cheng */
 [data-c13y-region="root"][data-c13y-context-brand="chris-craft"] [data-c13y-region="header-navigation-row"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
-  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/3f4bc6bebe4ad84e06d90d70ea47f03c.jpg") !important;
+  content: url("/api/media/secure/external/v2/image/upload/3f4bc6bebe4ad84e06d90d70ea47f03c.jpg") !important;
 }
 /* Grand Design | added by Kelvin Cheng */
 [data-c13y-region="root"][data-c13y-context-brand="grand-design"] [data-c13y-region="header-navigation-row"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
-  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/3d41995d663c3927f6bd23fbe092d470.png") !important;
+  content: url("/api/media/secure/external/v2/image/upload/3d41995d663c3927f6bd23fbe092d470.png") !important;
 }
 /* Lithionics | added by Kelvin Cheng */
 [data-c13y-region="root"][data-c13y-context-brand="lithionics"] [data-c13y-region="header-navigation-row"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
-  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/c5d96179b880cb788622da126d2d5889.png") !important;
+  content: url("/api/media/secure/external/v2/image/upload/c5d96179b880cb788622da126d2d5889.png") !important;
 }
 /* Newmar | added by Kelvin Cheng */
 [data-c13y-region="root"][data-c13y-context-brand="newmar"] [data-c13y-region="header-navigation-row"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
-  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/1232ca405d38de0aaa68f5baef47113e.png") !important;
+  content: url("/api/media/secure/external/v2/image/upload/1232ca405d38de0aaa68f5baef47113e.png") !important;
 }
 /* Winnebago Motorhome | added by Kelvin Cheng */
 [data-c13y-region="root"][data-c13y-context-brand="motorhomes"] [data-c13y-region="header-navigation-row"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
-  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/54af6810df0d2f44bdb43ba065742783.png") !important;
+  content: url("/api/media/secure/external/v2/image/upload/54af6810df0d2f44bdb43ba065742783.png") !important;
 }
 /* Winnebago Towables | added by Kelvin Cheng */
 [data-c13y-region="root"][data-c13y-context-brand="towables"] [data-c13y-region="header-navigation-row"] [data-c13y-component="image"][data-c13y-purpose="logo"] {
-  content: url("https://winnebago.staffbase.com/api/media/secure/external/v2/image/upload/80aaaf82a266058b11d5b6218145665a.png") !important;
+  content: url("/api/media/secure/external/v2/image/upload/80aaaf82a266058b11d5b6218145665a.png") !important;
 }
 
 /* --- Fonts | added by Terence Zeng on 2026-11-14 ---
